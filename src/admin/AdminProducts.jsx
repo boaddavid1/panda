@@ -105,7 +105,7 @@ export default function AdminProducts() {
   // Synchronize products with MySQL database
   useEffect(() => {
     fetchProductsFromDB().then(data => {
-      if (Array.isArray(data) && data.length > 0) setProductList(data)
+      if (Array.isArray(data)) setProductList(data)
     })
     const handleUpdate = () => setProductList(getStoredProducts())
     window.addEventListener('products_updated', handleUpdate)
@@ -1399,12 +1399,36 @@ export default function AdminProducts() {
                   </tr>
                 )
               })}
+              {productList.length === 0 && (
+                <tr>
+                  <td colSpan="7" style={{ padding: '60px 20px', textAlign: 'center', color: 'var(--mute)' }}>
+                    <div style={{ fontSize: '36px', marginBottom: '12px' }}>📦</div>
+                    <div style={{ fontSize: '15px', fontWeight: 600, color: 'var(--ink)', marginBottom: '4px' }}>
+                      No products in catalog
+                    </div>
+                    <div style={{ fontSize: '13px', marginBottom: '16px' }}>
+                      Add your first garment using the "+ Add New Product" button above.
+                    </div>
+                  </td>
+                </tr>
+              )}
             </tbody>
           </table>
         </div>
 
         {/* Mobile Product Cards (shown on mobile <= 768px via CSS) */}
         <div className="admin-mobile-cards">
+          {productList.length === 0 && (
+            <div style={{ padding: '40px 20px', textAlign: 'center', color: 'var(--mute)' }}>
+              <div style={{ fontSize: '32px', marginBottom: '10px' }}>📦</div>
+              <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--ink)', marginBottom: '4px' }}>
+                No products in catalog
+              </div>
+              <div style={{ fontSize: '12px' }}>
+                Tap "+ Add New Product" to create your first item.
+              </div>
+            </div>
+          )}
           {productList.map((product) => {
             const imageCount = (product.images && product.images.length) || (product.svg ? 1 : 0)
             const primaryImg = (product.images && product.images[0]) || product.svg

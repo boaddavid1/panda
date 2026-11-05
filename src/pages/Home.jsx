@@ -8,7 +8,7 @@ export default function Home() {
 
   useEffect(() => {
     fetchProductsFromDB().then(data => {
-      if (Array.isArray(data) && data.length > 0) setProductList(data)
+      if (Array.isArray(data)) setProductList(data)
     })
     const handleUpdate = () => setProductList(getStoredProducts())
     window.addEventListener('products_updated', handleUpdate)
@@ -163,11 +163,78 @@ export default function Home() {
           </div>
           <Link className="all" to="/shop">All apparel →</Link>
         </div>
-        <div className="grid">
-          {productList.map(product => (
-            <ProductCard key={product.id} product={product} />
-          ))}
-        </div>
+        {productList.length === 0 ? (
+          <div style={{
+            background: '#ffffff',
+            border: '1px dashed var(--line)',
+            borderRadius: 'var(--radius-md)',
+            padding: '50px 24px',
+            textAlign: 'center',
+            margin: '20px 0 40px'
+          }}>
+            <div style={{
+              width: '56px',
+              height: '56px',
+              borderRadius: '50%',
+              background: '#fdf8f5',
+              border: '1px solid #f0e4dc',
+              display: 'inline-flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              marginBottom: '16px',
+              color: 'var(--highlight)'
+            }}>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <path d="M16 10a4 4 0 0 1-8 0"></path>
+              </svg>
+            </div>
+            <h3 style={{ fontSize: '18px', fontWeight: 700, color: 'var(--ink)', marginBottom: '8px' }}>
+              New Collection Arriving Soon
+            </h3>
+            <p style={{ color: 'var(--mute)', fontSize: '14px', maxWidth: '420px', margin: '0 auto 20px', lineHeight: '1.5' }}>
+              Fresh heavy-cotton tees, luxury fleece hoodies, and street essentials are being prepared.
+            </p>
+            <div style={{ display: 'flex', gap: '12px', justifyContent: 'center', flexWrap: 'wrap' }}>
+              <Link to="/shop" style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '8px',
+                padding: '10px 20px',
+                background: 'var(--ink)',
+                color: '#ffffff',
+                borderRadius: 'var(--radius-sm)',
+                fontSize: '13px',
+                fontWeight: 600,
+                textDecoration: 'none'
+              }}>
+                Browse Categories
+              </Link>
+              <Link to="/admin/products" style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '8px',
+                padding: '10px 20px',
+                background: '#ffffff',
+                color: 'var(--ink)',
+                border: '1px solid var(--line)',
+                borderRadius: 'var(--radius-sm)',
+                fontSize: '13px',
+                fontWeight: 600,
+                textDecoration: 'none'
+              }}>
+                Add Garments (Admin) →
+              </Link>
+            </div>
+          </div>
+        ) : (
+          <div className="grid">
+            {productList.map(product => (
+              <ProductCard key={product.id} product={product} />
+            ))}
+          </div>
+        )}
       </main>
     </div>
   )

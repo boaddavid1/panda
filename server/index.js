@@ -14,10 +14,35 @@ const pool = mysql.createPool({
   port: Number(process.env.DB_PORT) || 3306,
   waitForConnections: true,
   connectionLimit: 10,
+  maxIdle: 10,
+  idleTimeout: 30000,
   queueLimit: 0,
   enableKeepAlive: true,
-  keepAliveInitialDelay: 10000
+  keepAliveInitialDelay: 0
 })
+
+// Resilient query wrapper with automatic retry on remote socket reset
+async function queryDB(sql, params = [], retries = 2) {
+  for (let attempt = 1; attempt <= retries; attempt++) {
+    try {
+      return await pool.query(sql, params)
+    } catch (err) {
+      const isRetryable =
+        err.code === 'ECONNRESET' ||
+        err.code === 'PROTOCOL_CONNECTION_LOST' ||
+        err.code === 'ETIMEDOUT' ||
+        err.code === 'EPIPE' ||
+        err.fatal === true
+
+      if (isRetryable && attempt < retries) {
+        console.warn(`[MySQL] Connection reset (${err.code}). Retrying query (attempt ${attempt + 1}/${retries})...`)
+        await new Promise(res => setTimeout(res, 300))
+        continue
+      }
+      throw err
+    }
+  }
+}
 
 app.use(cors())
 app.use(express.json({ limit: '20mb' }))
@@ -25,7 +50,7 @@ app.use(express.json({ limit: '20mb' }))
 // Health check
 app.get('/api/health', async (req, res) => {
   try {
-    const [result] = await pool.query('SELECT 1 as val')
+    const [result] = await queryDB('SELECT 1 as val')
     res.json({ status: 'ok', database: 'connected', time: new Date().toISOString() })
   } catch (err) {
     res.status(500).json({ status: 'error', message: err.message })
@@ -39,7 +64,7 @@ app.get('/api/health', async (req, res) => {
 // GET /api/products
 app.get('/api/products', async (req, res) => {
   try {
-    const [rows] = await pool.query('SELECT * FROM products ORDER BY id DESC')
+    const [rows] = await queryDB('SELECT * FROM products ORDER BY id DESC')
     const formatted = rows.map(r => ({
       id: r.id,
       name: r.name,
@@ -66,7 +91,7 @@ app.get('/api/products', async (req, res) => {
 // GET /api/products/:id
 app.get('/api/products/:id', async (req, res) => {
   try {
-    const [rows] = await pool.query('SELECT * FROM products WHERE id = ?', [req.params.id])
+    const [rows] = await queryDB('SELECT * FROM products WHERE id = ?', [req.params.id])
     if (rows.length === 0) {
       return res.status(404).json({ error: 'Product not found' })
     }
@@ -114,7 +139,7 @@ app.post('/api/products', async (req, res) => {
     const colorsJson = JSON.stringify(colors)
     const imagesJson = JSON.stringify(images)
 
-    const [result] = await pool.query(
+    const [result] = await queryDB(
       `INSERT INTO products (name, category, price, old_price, discount, tag, description, sizes, colors, images)
        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
       [name, category, price, oldPrice, discount, tag, description, sizesJson, colorsJson, imagesJson]
@@ -160,7 +185,7 @@ app.put('/api/products/:id', async (req, res) => {
     const colorsJson = JSON.stringify(colors)
     const imagesJson = JSON.stringify(images)
 
-    const [result] = await pool.query(
+    const [result] = await queryDB(
       `UPDATE products
        SET name = ?, category = ?, price = ?, old_price = ?, discount = ?, tag = ?, description = ?, sizes = ?, colors = ?, images = ?
        WHERE id = ?`,
@@ -193,7 +218,7 @@ app.put('/api/products/:id', async (req, res) => {
 // DELETE /api/products/:id
 app.delete('/api/products/:id', async (req, res) => {
   try {
-    const [result] = await pool.query('DELETE FROM products WHERE id = ?', [req.params.id])
+    const [result] = await queryDB('DELETE FROM products WHERE id = ?', [req.params.id])
     if (result.affectedRows === 0) {
       return res.status(404).json({ error: 'Product not found' })
     }
@@ -211,7 +236,7 @@ app.delete('/api/products/:id', async (req, res) => {
 // GET /api/orders
 app.get('/api/orders', async (req, res) => {
   try {
-    const [rows] = await pool.query('SELECT * FROM orders ORDER BY created_at DESC')
+    const [rows] = await queryDB('SELECT * FROM orders ORDER BY created_at DESC')
     const formatted = rows.map(r => ({
       id: r.id,
       date: r.order_date,
@@ -273,7 +298,7 @@ app.post('/api/orders', async (req, res) => {
     const paymentDetailsJson = JSON.stringify(payment)
     const itemsJson = JSON.stringify(items)
 
-    await pool.query(
+    await queryDB(
       `INSERT INTO orders (
         id, order_date, status,
         customer_name, customer_email, customer_phone, customer_address, customer_city, customer_region, customer_postal_code, customer_notes,
@@ -334,7 +359,7 @@ app.put('/api/orders/:id/status', async (req, res) => {
       return res.status(400).json({ error: 'Status is required' })
     }
 
-    const [result] = await pool.query('UPDATE orders SET status = ? WHERE id = ?', [status, req.params.id])
+    const [result] = await queryDB('UPDATE orders SET status = ? WHERE id = ?', [status, req.params.id])
     if (result.affectedRows === 0) {
       return res.status(404).json({ error: 'Order not found' })
     }
@@ -348,7 +373,7 @@ app.put('/api/orders/:id/status', async (req, res) => {
 // DELETE /api/orders/:id
 app.delete('/api/orders/:id', async (req, res) => {
   try {
-    const [result] = await pool.query('DELETE FROM orders WHERE id = ?', [req.params.id])
+    const [result] = await queryDB('DELETE FROM orders WHERE id = ?', [req.params.id])
     if (result.affectedRows === 0) {
       return res.status(404).json({ error: 'Order not found' })
     }
@@ -365,13 +390,13 @@ app.delete('/api/orders/:id', async (req, res) => {
 app.post('/api/seed-products', async (req, res) => {
   try {
     const { initialProducts } = await import('../src/data/products.js')
-    const [existing] = await pool.query('SELECT COUNT(*) as count FROM products')
+    const [existing] = await queryDB('SELECT COUNT(*) as count FROM products')
     if (existing[0].count > 0) {
       return res.json({ message: 'Products table already has data', count: existing[0].count })
     }
 
     for (const p of initialProducts) {
-      await pool.query(
+      await queryDB(
         `INSERT INTO products (name, category, price, old_price, discount, tag, description, sizes, colors, images)
          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
         [
@@ -389,7 +414,7 @@ app.post('/api/seed-products', async (req, res) => {
       )
     }
 
-    const [after] = await pool.query('SELECT COUNT(*) as count FROM products')
+    const [after] = await queryDB('SELECT COUNT(*) as count FROM products')
     res.json({ success: true, message: 'Seeded initial apparel products', count: after[0].count })
   } catch (err) {
     console.error('Error seeding products:', err)

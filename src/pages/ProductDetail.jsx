@@ -1,5 +1,5 @@
 import { useParams, Link } from 'react-router-dom'
-import { getStoredProducts } from '../data/products'
+import { getStoredProducts, fetchProductsFromDB } from '../data/products'
 import { useState, useEffect } from 'react'
 import { addItemToCart } from '../data/cartStore'
 
@@ -30,6 +30,9 @@ export default function ProductDetail() {
   const [allProducts, setAllProducts] = useState(getStoredProducts())
 
   useEffect(() => {
+    fetchProductsFromDB().then(data => {
+      if (Array.isArray(data)) setAllProducts(data)
+    })
     const handleUpdate = () => setAllProducts(getStoredProducts())
     window.addEventListener('products_updated', handleUpdate)
     window.addEventListener('storage', handleUpdate)
@@ -39,7 +42,7 @@ export default function ProductDetail() {
     }
   }, [])
 
-  const product = allProducts.find(p => String(p.id) === String(id)) || allProducts[0]
+  const product = allProducts.find(p => String(p.id) === String(id))
   const [activeImageIndex, setActiveImageIndex] = useState(0)
   const [quantity, setQuantity] = useState(1)
   const [selectedSize, setSelectedSize] = useState(product?.sizes ? product.sizes[0] : 'M')

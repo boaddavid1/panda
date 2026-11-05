@@ -15,16 +15,16 @@ export default function Cart() {
   const [shippingMethod, setShippingMethod] = useState('standard')
   const [paymentMethod, setPaymentMethod] = useState('card')
   const [formData, setFormData] = useState({
-    fullName: 'Alex Morgan',
-    email: 'alex.morgan@example.com',
-    phone: '0541492783',
-    address: '12 Ring Road Central',
+    fullName: '',
+    email: '',
+    phone: '',
+    address: '',
     city: 'Accra',
-    postalCode: 'GA-183-9201',
-    cardNumber: '•••• •••• •••• 4242',
-    cardExpiry: '12/28',
-    cardCvc: '883',
-    momoNumber: '0541492783',
+    postalCode: '',
+    cardNumber: '',
+    cardExpiry: '',
+    cardCvc: '',
+    momoNumber: '',
     momoNetwork: 'MTN'
   })
   const [isSubmitting, setIsSubmitting] = useState(false)

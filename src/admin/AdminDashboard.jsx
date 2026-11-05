@@ -15,7 +15,7 @@ export default function AdminDashboard() {
   // Synchronize orders and products live with MySQL database
   useEffect(() => {
     fetchProductsFromDB().then(data => {
-      if (Array.isArray(data) && data.length > 0) setProductList(data)
+      if (Array.isArray(data)) setProductList(data)
     })
     fetchOrdersFromDB().then(data => {
       if (Array.isArray(data)) setOrders(data)

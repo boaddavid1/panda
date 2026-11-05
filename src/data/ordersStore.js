@@ -2,29 +2,33 @@ const ORDERS_KEY = 'tooloud_orders_mysql_v1'
 
 // In-memory cache synced with MySQL
 let memoryOrders = []
-let isFetchingOrders = false
+let pendingOrdersFetch = null
 
 // Fetch live orders from MySQL backend
 export async function fetchOrdersFromDB() {
-  if (isFetchingOrders) return memoryOrders
-  isFetchingOrders = true
-  try {
-    const res = await fetch('/api/orders')
-    if (res.ok) {
-      const liveOrders = await res.json()
-      if (Array.isArray(liveOrders)) {
-        memoryOrders = liveOrders
-        localStorage.setItem(ORDERS_KEY, JSON.stringify(liveOrders))
-        window.dispatchEvent(new Event('orders_updated'))
-        return liveOrders
+  if (pendingOrdersFetch) return pendingOrdersFetch
+
+  pendingOrdersFetch = (async () => {
+    try {
+      const res = await fetch('/api/orders')
+      if (res.ok) {
+        const liveOrders = await res.json()
+        if (Array.isArray(liveOrders)) {
+          memoryOrders = liveOrders
+          localStorage.setItem(ORDERS_KEY, JSON.stringify(liveOrders))
+          window.dispatchEvent(new Event('orders_updated'))
+          return liveOrders
+        }
       }
+    } catch (err) {
+      console.warn('Could not fetch orders from MySQL backend, falling back to cache:', err.message)
+    } finally {
+      pendingOrdersFetch = null
     }
-  } catch (err) {
-    console.warn('Could not fetch orders from MySQL backend, falling back to cache:', err.message)
-  } finally {
-    isFetchingOrders = false
-  }
-  return getStoredOrders()
+    return getStoredOrders()
+  })()
+
+  return pendingOrdersFetch
 }
 
 // Initial bootstrap fetch

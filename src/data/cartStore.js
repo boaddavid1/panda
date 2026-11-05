@@ -1,62 +1,29 @@
-import { getStoredProducts } from './products'
+const CART_KEY = 'tooloud_cart_v4'
 
-const CART_KEY = 'tooloud_cart_v3' // v3 for Ghana Cedis (GH₵)
-
-function getDefaultInitialCart() {
-  const currentProducts = getStoredProducts()
-  const p1 = currentProducts[0] || {}
-  const p2 = currentProducts[1] || {}
-  return [
-    {
-      id: p1.id ?? 0,
-      name: p1.name || 'Heavyweight Boxy Tee',
-      price: typeof p1.price === 'number' ? p1.price : (parseFloat(String(p1.price || '45').replace(/[^0-9.]/g, '')) || 45),
-      priceStr: p1.price || 'GH₵45.00',
-      oldPrice: p1.oldPrice || 'GH₵55.00',
-      quantity: 1,
-      size: 'L',
-      image: (p1.images && p1.images[0]) || p1.svg || '',
-      svg: (p1.images && p1.images[0]) || p1.svg || '',
-      images: p1.images || (p1.svg ? [p1.svg] : []),
-      sku: `TL-${1000 + (p1.id ?? 0)}`
-    },
-    {
-      id: p2.id ?? 1,
-      name: p2.name || 'Oversized Fleece Hoodie',
-      price: typeof p2.price === 'number' ? p2.price : (parseFloat(String(p2.price || '85').replace(/[^0-9.]/g, '')) || 85),
-      priceStr: p2.price || 'GH₵85.00',
-      oldPrice: p2.oldPrice || 'GH₵110.00',
-      quantity: 1,
-      size: 'XL',
-      image: (p2.images && p2.images[0]) || p2.svg || '',
-      svg: (p2.images && p2.images[0]) || p2.svg || '',
-      images: p2.images || (p2.svg ? [p2.svg] : []),
-      sku: `TL-${1000 + (p2.id ?? 1)}`
-    }
-  ]
+// Clear any old mock cart sessions
+if (typeof window !== 'undefined') {
+  try {
+    localStorage.removeItem('tooloud_cart_v3')
+    localStorage.removeItem('tooloud_cart_v2')
+    localStorage.removeItem('tooloud_cart_v1')
+  } catch {}
 }
 
 export function getCartItems() {
   try {
     const data = localStorage.getItem(CART_KEY)
-    if (!data) {
-      const initial = getDefaultInitialCart()
-      localStorage.setItem(CART_KEY, JSON.stringify(initial))
-      return initial
-    }
+    if (!data) return []
     const parsed = JSON.parse(data)
-    if (!Array.isArray(parsed) || parsed.length === 0) {
-      return []
-    }
+    if (!Array.isArray(parsed)) return []
     return parsed
   } catch {
-    return getDefaultInitialCart()
+    return []
   }
 }
 
 export function saveCartItems(items) {
   try {
-    localStorage.setItem(CART_KEY, JSON.stringify(items))
+    localStorage.setItem(CART_KEY, JSON.stringify(items || []))
     window.dispatchEvent(new Event('cart_updated'))
   } catch (e) {
     console.error('Failed to save cart', e)
@@ -67,7 +34,7 @@ export function addItemToCart(product, quantity = 1, size = 'M', color = null) {
   const current = getCartItems()
   const cleanPrice = typeof product.price === 'number'
     ? product.price
-    : parseFloat(String(product.price).replace(/[^0-9.]/g, '')) || 45
+    : parseFloat(String(product.price).replace(/[^0-9.]/g, '')) || 0
 
   const resolvedColor = color || (product.colors && product.colors.length > 0 ? product.colors[0] : null)
 
@@ -89,8 +56,8 @@ export function addItemToCart(product, quantity = 1, size = 'M', color = null) {
       quantity,
       size,
       color: resolvedColor,
-      svg: (product.images && product.images[0]) || product.svg,
-      image: (product.images && product.images[0]) || product.svg,
+      svg: (product.images && product.images[0]) || product.svg || '',
+      image: (product.images && product.images[0]) || product.svg || '',
       images: product.images || (product.svg ? [product.svg] : []),
       sku: `TL-${1000 + product.id}`
     })

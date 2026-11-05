@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
-import { getStoredProducts, categories } from '../data/products'
+import { getStoredProducts, categories, fetchProductsFromDB } from '../data/products'
 import Banner from '../components/Banner'
 
 export default function Shop() {
@@ -11,6 +11,9 @@ export default function Shop() {
   const [productList, setProductList] = useState(getStoredProducts())
 
   useEffect(() => {
+    fetchProductsFromDB().then(data => {
+      if (Array.isArray(data)) setProductList(data)
+    })
     const handleUpdate = () => setProductList(getStoredProducts())
     window.addEventListener('products_updated', handleUpdate)
     window.addEventListener('storage', handleUpdate)
@@ -174,14 +177,71 @@ export default function Shop() {
             ) : (
               <div style={{
                 textAlign: 'center',
-                padding: '60px 20px',
+                padding: '60px 24px',
                 background: '#ffffff',
                 borderRadius: 'var(--radius-md)',
                 border: '1px solid var(--line)'
               }}>
-                <div style={{ fontSize: '48px', marginBottom: '16px' }}>👕</div>
-                <h3 style={{ fontSize: '20px', fontWeight: 600, marginBottom: '8px', color: 'var(--ink)' }}>No apparel found</h3>
-                <p style={{ color: 'var(--mute)' }}>Try adjusting your search or filters</p>
+                <div style={{
+                  width: '56px',
+                  height: '56px',
+                  borderRadius: '50%',
+                  background: '#fdf8f5',
+                  border: '1px solid #f0e4dc',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  margin: '0 auto 16px',
+                  color: 'var(--highlight)'
+                }}>
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                  </svg>
+                </div>
+                <h3 style={{ fontSize: '18px', fontWeight: 700, marginBottom: '8px', color: 'var(--ink)' }}>
+                  {productList.length === 0 ? 'Catalog Currently Empty' : 'No garments match your filters'}
+                </h3>
+                <p style={{ color: 'var(--mute)', fontSize: '14px', maxWidth: '380px', margin: '0 auto 20px' }}>
+                  {productList.length === 0
+                    ? 'New inventory drop arriving shortly. Visit the Admin to add products.'
+                    : 'Try clearing your search terms or selecting a different apparel category.'}
+                </p>
+                <div style={{ display: 'flex', gap: '10px', justifyContent: 'center' }}>
+                  {(selectedCategory !== 'all' || searchQuery) && (
+                    <button
+                      onClick={() => { setSelectedCategory('all'); setSearchQuery('') }}
+                      style={{
+                        padding: '10px 18px',
+                        background: 'var(--ink)',
+                        color: '#ffffff',
+                        border: 'none',
+                        borderRadius: 'var(--radius-sm)',
+                        fontSize: '13px',
+                        fontWeight: 600,
+                        cursor: 'pointer'
+                      }}
+                    >
+                      Reset Filters
+                    </button>
+                  )}
+                  {productList.length === 0 && (
+                    <Link
+                      to="/admin/products"
+                      style={{
+                        padding: '10px 18px',
+                        background: 'var(--ink)',
+                        color: '#ffffff',
+                        borderRadius: 'var(--radius-sm)',
+                        fontSize: '13px',
+                        fontWeight: 600,
+                        textDecoration: 'none'
+                      }}
+                    >
+                      Add Products in Admin →
+                    </Link>
+                  )}
+                </div>
               </div>
             )}
           </div>
