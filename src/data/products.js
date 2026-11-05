@@ -1,7 +1,7 @@
 // Production apparel catalog starts completely empty - all products are fetched live from Hostinger MySQL
 export const initialProducts = []
 
-const PRODUCTS_STORAGE_KEY = 'tooloud_products_mysql_v2'
+const PRODUCTS_STORAGE_KEY = 'tooloud_products_mysql_v3'
 
 let memoryProducts = null
 let pendingFetch = null
@@ -41,6 +41,7 @@ if (typeof window !== 'undefined') {
     localStorage.removeItem('tooloud_products_v2')
     localStorage.removeItem('tooloud_products_v1')
     localStorage.removeItem('tooloud_products_mysql_v1')
+    localStorage.removeItem('tooloud_products_mysql_v2')
   } catch {}
   fetchProductsFromDB().catch(() => {})
 }

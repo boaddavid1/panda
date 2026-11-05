@@ -1,4 +1,4 @@
-const ORDERS_KEY = 'tooloud_orders_mysql_v1'
+const ORDERS_KEY = 'tooloud_orders_mysql_v2'
 
 // In-memory cache synced with MySQL
 let memoryOrders = []
@@ -37,6 +37,7 @@ if (typeof window !== 'undefined') {
   try {
     localStorage.removeItem('tooloud_orders_v2')
     localStorage.removeItem('tooloud_orders_v1')
+    localStorage.removeItem('tooloud_orders_mysql_v1')
   } catch {}
 
   fetchOrdersFromDB().catch(() => {})
