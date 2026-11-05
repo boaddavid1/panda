@@ -4,7 +4,7 @@ import { getCartItems } from '../data/cartStore'
 
 export default function Header() {
   const location = useLocation()
-  const [cartCount, setCartCount] = useState(2)
+  const [cartCount, setCartCount] = useState(0)
 
   useEffect(() => {
     const updateCount = () => {

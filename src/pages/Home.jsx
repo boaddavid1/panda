@@ -209,22 +209,7 @@ export default function Home() {
                 fontWeight: 600,
                 textDecoration: 'none'
               }}>
-                Browse Categories
-              </Link>
-              <Link to="/admin/products" style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '8px',
-                padding: '10px 20px',
-                background: '#ffffff',
-                color: 'var(--ink)',
-                border: '1px solid var(--line)',
-                borderRadius: 'var(--radius-sm)',
-                fontSize: '13px',
-                fontWeight: 600,
-                textDecoration: 'none'
-              }}>
-                Add Garments (Admin) →
+                Browse Categories →
               </Link>
             </div>
           </div>

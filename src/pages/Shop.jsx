@@ -200,11 +200,11 @@ export default function Shop() {
                   </svg>
                 </div>
                 <h3 style={{ fontSize: '18px', fontWeight: 700, marginBottom: '8px', color: 'var(--ink)' }}>
-                  {productList.length === 0 ? 'Catalog Currently Empty' : 'No garments match your filters'}
+                  {productList.length === 0 ? 'Collection Dropping Soon' : 'No garments match your filters'}
                 </h3>
                 <p style={{ color: 'var(--mute)', fontSize: '14px', maxWidth: '380px', margin: '0 auto 20px' }}>
                   {productList.length === 0
-                    ? 'New inventory drop arriving shortly. Visit the Admin to add products.'
+                    ? 'Our next apparel drop is arriving shortly. Stay tuned for new releases.'
                     : 'Try clearing your search terms or selecting a different apparel category.'}
                 </p>
                 <div style={{ display: 'flex', gap: '10px', justifyContent: 'center' }}>
@@ -224,22 +224,6 @@ export default function Shop() {
                     >
                       Reset Filters
                     </button>
-                  )}
-                  {productList.length === 0 && (
-                    <Link
-                      to="/admin/products"
-                      style={{
-                        padding: '10px 18px',
-                        background: 'var(--ink)',
-                        color: '#ffffff',
-                        borderRadius: 'var(--radius-sm)',
-                        fontSize: '13px',
-                        fontWeight: 600,
-                        textDecoration: 'none'
-                      }}
-                    >
-                      Add Products in Admin →
-                    </Link>
                   )}
                 </div>
               </div>
