@@ -104,15 +104,31 @@ header .wrap.header-wrap {
 }
 
 .logo {
+  display: flex;
+  align-items: center;
   font-size: 22px;
   font-weight: 700;
   color: var(--ink);
   text-decoration: none;
-  letter-spacing: -0.5px
+  letter-spacing: -0.5px;
 }
 
 .logo span {
-  color: var(--highlight)
+  color: var(--highlight);
+}
+
+.logo-img {
+  height: 42px;
+  width: auto;
+  max-width: 170px;
+  object-fit: contain;
+  display: block;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.logo:hover .logo-img {
+  transform: scale(1.03);
+  opacity: 0.92;
 }
 
 /* Desktop Navigation */
@@ -1436,11 +1452,17 @@ footer p {
 
   /* Logo prominently on top */
   .logo {
-    font-size: 22px;
-    text-align: center;
-    display: inline-block;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     margin: 0 auto;
+    font-size: 22px;
     letter-spacing: -0.5px;
+  }
+
+  .logo-img {
+    height: 34px;
+    max-width: 140px;
   }
 
   /* Desktop nav hidden on mobile */

@@ -1,6 +1,7 @@
 import { Link, useLocation } from 'react-router-dom'
 import { useState, useEffect } from 'react'
 import { getCartItems } from '../data/cartStore'
+import logo from '../assets/logo.png'
 
 export default function Header() {
   const location = useLocation()
@@ -26,8 +27,8 @@ export default function Header() {
       <header>
         <div className="wrap header-wrap">
           {/* Logo - Centered on mobile view */}
-          <Link to="/" className="logo">
-            Tooloud<span>.</span>
+          <Link to="/" className="logo" aria-label="TooLoud Home">
+            <img src={logo} alt="TooLoud" className="logo-img" />
           </Link>
 
           {/* Desktop Navbar with Cart integrated */}
