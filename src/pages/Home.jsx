@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { getStoredProducts, categories, fetchProductsFromDB } from '../data/products'
+import HeroSlider from '../components/HeroSlider'
 
 export default function Home() {
   const [countdown, setCountdown] = useState({ days: 259, hours: 14, minutes: 44, seconds: 52 })
@@ -64,45 +65,8 @@ export default function Home() {
 
   return (
     <div id="home">
-      <section className="hero">
-        <div className="sun"></div>
-        <Link to="/shop" className="art" aria-label="Explore Collection">
-          {/* Clothing Rack & Fashion Artwork */}
-          <div style={{ position: 'relative', width: '320px', height: '260px' }}>
-            <svg width="320" height="260" viewBox="0 0 320 260" fill="none">
-              {/* Stand / Clothes Rack */}
-              <path d="M40 35 H280" stroke="#1f2937" strokeWidth="4" strokeLinecap="round" />
-              <path d="M60 35 V240 M260 35 V240" stroke="#1f2937" strokeWidth="3.5" />
-              <path d="M40 240 H80 M240 240 H280" stroke="#1f2937" strokeWidth="4" strokeLinecap="round" />
-              
-              {/* Hanger 1 - Left: Heavyweight Terracotta Chore Jacket */}
-              <path d="M95 35 L115 52 L135 35" stroke="#94a3b8" strokeWidth="2.5" fill="none" />
-              <path d="M115 35 V42" stroke="#94a3b8" strokeWidth="2" />
-              <path d="M90 54 L72 70 L82 95 L94 86 L94 175 L136 175 L136 86 L148 95 L158 70 L140 54 C130 60 100 60 90 54 Z" fill="#c85a32" stroke="#1f2937" strokeWidth="2.5" strokeLinejoin="round" />
-              <path d="M115 58 V175" stroke="#7c2d12" strokeWidth="2" strokeDasharray="3 2" />
-              <rect x="98" y="110" width="14" height="18" rx="2" fill="#9a3412" stroke="#1f2937" strokeWidth="1.5" />
-              <rect x="120" y="110" width="14" height="18" rx="2" fill="#9a3412" stroke="#1f2937" strokeWidth="1.5" />
-
-              {/* Hanger 2 - Right: Oversized Sage Hoodie */}
-              <path d="M185 35 L205 52 L225 35" stroke="#94a3b8" strokeWidth="2.5" fill="none" />
-              <path d="M205 35 V42" stroke="#94a3b8" strokeWidth="2" />
-              <path d="M180 54 L162 70 L172 98 L184 90 L184 195 L230 195 L230 90 L242 98 L252 70 L234 54" fill="#2d6a4f" stroke="#1f2937" strokeWidth="2.5" strokeLinejoin="round" />
-              <path d="M186 54 C186 40 224 40 224 54 C224 62 218 65 205 65 C192 65 186 62 186 54 Z" fill="#1b4332" stroke="#1f2937" strokeWidth="2" />
-              <path d="M194 135 L198 128 L212 128 L216 135 L216 156 L194 156 Z" fill="#1b4332" stroke="#1f2937" strokeWidth="1.8" />
-
-              {/* Minimalist Floating Cap / Accessory on Top */}
-              <g transform="translate(24, 120)">
-                <path d="M12 40 C10 18 48 18 46 40 Z" fill="#1f2937" stroke="#111827" strokeWidth="2" />
-                <rect x="8" y="38" width="42" height="12" rx="3" fill="#374151" stroke="#111827" strokeWidth="2" />
-                <rect x="23" y="41" width="10" height="6" fill="#c85a32" rx="1" />
-              </g>
-            </svg>
-          </div>
-        </Link>
-        <div className="dots">
-          <i></i><i></i><i></i>
-        </div>
-      </section>
+      {/* Featured Streetwear Hero Slider */}
+      <HeroSlider />
 
       <main className="wrap">
         {/* Category Browsing */}
