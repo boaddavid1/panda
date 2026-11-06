@@ -21,9 +21,7 @@ export default function Footer() {
             <ul>
               <li><Link to="/shop?category=tees">T-Shirts &amp; Tops</Link></li>
               <li><Link to="/shop?category=hoodies">Hoodies &amp; Sweats</Link></li>
-              <li><Link to="/shop?category=jackets">Jackets &amp; Outerwear</Link></li>
-              <li><Link to="/shop?category=pants">Pants &amp; Denim</Link></li>
-              <li><Link to="/shop?category=accessories">Caps &amp; Accessories</Link></li>
+              <li><Link to="/shop">All Apparel</Link></li>
             </ul>
           </div>
           <div className="footer-col footer-links">

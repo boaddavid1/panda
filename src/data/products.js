@@ -172,33 +172,5 @@ export const categories = [
       <path d="M27 22 C27 10 53 10 53 22 C53 28 47 30 40 30 C33 30 27 28 27 22 Z" fill="#1f2937" stroke="#111827" stroke-width="2"/>
       <path d="M31 52 L34 47 L46 47 L49 52 L49 65 L31 65 Z" fill="#1a202c" stroke="#111827" stroke-width="1.8"/>
     </svg>`
-  },
-  {
-    id: 'jackets',
-    name: 'Jackets & Outerwear',
-    svg: `<svg width="80" height="80" viewBox="0 0 80 80">
-      <path d="M30 18 C35 21 45 21 50 18" stroke="#c85a32" stroke-width="3.5" stroke-linecap="round"/>
-      <path d="M28 20 L12 32 L19 48 L27 42 L27 72 L53 72 L53 42 L61 48 L68 32 L52 20 Z" fill="#334155" stroke="#0f172a" stroke-width="2.4" stroke-linejoin="round"/>
-      <path d="M40 21 V72" stroke="#d97706" stroke-width="1.8" stroke-dasharray="2 1.5"/>
-    </svg>`
-  },
-  {
-    id: 'pants',
-    name: 'Pants & Denim',
-    svg: `<svg width="80" height="80" viewBox="0 0 80 80">
-      <rect x="25" y="14" width="30" height="6" rx="2" fill="#1e3a5f" stroke="#0f172a" stroke-width="2"/>
-      <path d="M26 20 L20 74 L37 74 L40 44 L43 74 L60 74 L54 20 Z" fill="#254774" stroke="#0f172a" stroke-width="2.4" stroke-linejoin="round"/>
-      <path d="M40 20 V38" stroke="#d97706" stroke-width="1.6"/>
-    </svg>`
-  },
-  {
-    id: 'accessories',
-    name: 'Caps & Accessories',
-    svg: `<svg width="80" height="80" viewBox="0 0 80 80">
-      <path d="M22 46 C20 24 60 24 58 46 Z" fill="#c85a32" stroke="#1e293b" stroke-width="2.4"/>
-      <rect x="18" y="44" width="44" height="15" rx="3" fill="#b44b25" stroke="#1e293b" stroke-width="2.4"/>
-      <rect x="35" y="47" width="10" height="8" rx="1.5" fill="#1e293b"/>
-      <text x="37" y="53" font-size="5" fill="#ffffff" font-family="sans-serif" font-weight="bold">TL</text>
-    </svg>`
   }
 ]

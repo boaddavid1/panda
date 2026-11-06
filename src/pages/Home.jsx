@@ -104,17 +104,17 @@ export default function Home() {
             <h3>Streetwear Essentials</h3>
             <span className="btn">Shop now</span>
           </Link>
-          <Link className="ban" to="/shop?category=jackets" style={{ background: '#f4f8f6', borderColor: '#dcece3' }}>
+          <Link className="ban" to="/shop?category=tees" style={{ background: '#f4f8f6', borderColor: '#dcece3' }}>
             <svg viewBox="0 0 280 164" preserveAspectRatio="xMidYMid slice">
               <rect width="280" height="164" fill="#eff6f3" />
               <rect y="110" width="280" height="54" fill="#dbeef4" />
               <g opacity="0.25" transform="translate(180, 20)">
-                <path d="M30 16 C35 19 45 19 50 16 L65 26 L58 55 L50 48 L50 72 L30 72 L30 48 L22 55 L15 26 Z" fill="#2d6a4f" />
+                <path d="M26 18 L12 28 L18 42 L25 36 L25 70 L55 70 L55 36 L62 42 L68 28 L54 18 C48 23 32 23 26 18 Z" fill="#2d6a4f" />
               </g>
               <circle cx="50" cy="30" r="14" fill="#2d6a4f" opacity="0.1" />
             </svg>
             <small style={{ color: 'var(--accent-sage)' }}>NEW SEASON DROP</small>
-            <h3>Outerwear &amp; Jackets</h3>
+            <h3>Graphic &amp; Boxy Tees</h3>
             <span className="btn">Shop now</span>
           </Link>
         </div>

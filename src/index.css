@@ -475,9 +475,10 @@ nav.desktop-nav>a:not(.nav-cart).active::after {
 /* Category Cards Grid */
 .cat-grid {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 16px;
-  margin: 20px 0 40px
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  max-width: 720px;
+  margin: 20px auto 40px;
 }
 
 .cat-card {

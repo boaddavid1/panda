@@ -168,7 +168,7 @@ export default function Cart() {
               Your bag is currently empty
             </h2>
             <p style={{ color: 'var(--mute)', maxWidth: '420px', margin: '0 auto 24px', fontSize: '14px' }}>
-              Discover our latest collection of premium streetwear tees, heavyweight hoodies, denim, and wardrobe essentials.
+              Discover our latest collection of premium streetwear tees, heavyweight hoodies, and urban essentials.
             </p>
             <Link to="/shop" className="btn" style={{ padding: '12px 32px', fontSize: '13px' }}>
               Explore Products →
