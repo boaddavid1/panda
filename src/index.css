@@ -1126,11 +1126,46 @@ footer ul {
 
 footer a {
   color: var(--mute);
-  transition: var(--transition)
+  transition: var(--transition);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
 }
 
 footer a:hover {
-  color: var(--highlight)
+  color: var(--highlight);
+}
+
+.footer-contact-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.footer-contact-list li {
+  margin-bottom: 0;
+}
+
+.footer-contact-list li a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--mute);
+  font-size: 13px;
+  transition: var(--transition);
+}
+
+.footer-contact-list li a svg {
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.footer-contact-list li a:hover {
+  color: var(--highlight);
+}
+
+.footer-contact-list li a:hover svg {
+  transform: scale(1.15);
 }
 
 .footer-logo {
@@ -1704,13 +1739,166 @@ footer p {
     height: 300px
   }
 
-  .fg {
-    grid-template-columns: 1fr 1fr;
-    gap: 32px
+  /* Mobile Footer */
+  footer {
+    margin-top: 48px;
+    padding-top: 0;
   }
 
-  .fg>div:first-child {
-    grid-column: 1/-1
+  .fg {
+    grid-template-columns: 1fr 1fr;
+    gap: 32px 20px;
+    padding: 36px 0 28px;
+  }
+
+  .footer-col.footer-brand {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding-bottom: 24px;
+    border-bottom: 1px dashed var(--line);
+  }
+
+  .footer-col.footer-brand .footer-logo {
+    margin-bottom: 14px;
+  }
+
+  .footer-col.footer-brand .footer-logo-img {
+    height: 70px;
+    max-width: 130px;
+    margin: 0 auto;
+  }
+
+  .footer-col.footer-brand p {
+    max-width: 330px;
+    margin: 0 auto 18px;
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--mute);
+  }
+
+  .footer-col.footer-brand .nl {
+    width: 100%;
+    max-width: 340px;
+    margin: 0 auto;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+  }
+
+  .footer-col.footer-brand .nl input {
+    height: 44px;
+    font-size: 13px;
+  }
+
+  .footer-col.footer-brand .nl button {
+    height: 44px;
+    padding: 0 18px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+  }
+
+  .footer-col.footer-links h5 {
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--ink);
+    margin: 0 0 14px;
+  }
+
+  .footer-col.footer-links ul {
+    margin: 0;
+    padding: 0;
+  }
+
+  .footer-col.footer-links ul li {
+    margin-bottom: 10px;
+    list-style: none;
+  }
+
+  .footer-col.footer-links ul li a {
+    font-size: 13px;
+    color: #4b5563;
+    display: inline-block;
+    padding: 3px 0;
+  }
+
+  .footer-col.footer-contact {
+    grid-column: 1 / -1;
+    padding-top: 20px;
+    border-top: 1px dashed var(--line);
+  }
+
+  .footer-col.footer-contact h5 {
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--ink);
+    margin: 0 0 14px;
+    text-align: center;
+  }
+
+  .footer-contact-list {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 10px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .footer-contact-list li {
+    list-style: none !important;
+    margin: 0 !important;
+  }
+
+  .footer-contact-list li a {
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    padding: 10px 12px !important;
+    background: #fafafa !important;
+    border: 1px solid var(--line) !important;
+    border-radius: 8px !important;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    color: var(--ink) !important;
+    text-decoration: none !important;
+    transition: all 0.2s ease !important;
+    min-height: 42px !important;
+    box-sizing: border-box !important;
+  }
+
+  .footer-contact-list li a:active,
+  .footer-contact-list li a:hover {
+    background: #ffffff !important;
+    border-color: var(--highlight) !important;
+    color: var(--highlight) !important;
+    transform: translateY(-1px) !important;
+    box-shadow: var(--shadow-sm) !important;
+  }
+
+  .footer-contact-list li a svg {
+    flex-shrink: 0 !important;
+  }
+
+  .footer-contact-list li a span {
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+  }
+
+  /* Bottom copyright & legal bar */
+  .fb {
+    flex-direction: column !important;
+    align-items: center !important;
+    text-align: center !important;
+    gap: 8px !important;
+    padding: 20px 0 40px !important;
+    font-size: 11px !important;
+    border-top: 1px solid var(--line) !important;
   }
 
   .opts {
