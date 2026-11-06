@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import footerLogo from '../assets/footer-logo.png'
 
 export default function Footer() {
   return (
@@ -6,7 +7,9 @@ export default function Footer() {
       <div className="wrap">
         <div className="fg">
           <div>
-            <div className="logo">Tooloud<span>.</span></div>
+            <Link to="/" className="footer-logo" aria-label="TooLoud Home">
+              <img src={footerLogo} alt="TooLoud" className="footer-logo-img" />
+            </Link>
             <p>Contemporary streetwear and premium wardrobe essentials delivered straight to your door.</p>
             <form className="nl" onSubmit={(e) => { e.preventDefault(); e.target.innerHTML = '<span>Thanks, you are subscribed.</span>' }}>
               <input type="email" placeholder="Your email" aria-label="Email" required />
