@@ -1,8 +1,9 @@
-const CART_KEY = 'tooloud_cart_v4'
+const CART_KEY = 'panda_cart_v1'
 
 // Clear any old mock cart sessions
 if (typeof window !== 'undefined') {
   try {
+    localStorage.removeItem('tooloud_cart_v4')
     localStorage.removeItem('tooloud_cart_v3')
     localStorage.removeItem('tooloud_cart_v2')
     localStorage.removeItem('tooloud_cart_v1')
@@ -59,7 +60,7 @@ export function addItemToCart(product, quantity = 1, size = 'M', color = null) {
       svg: (product.images && product.images[0]) || product.svg || '',
       image: (product.images && product.images[0]) || product.svg || '',
       images: product.images || (product.svg ? [product.svg] : []),
-      sku: `TL-${1000 + product.id}`
+      sku: `PC-${1000 + product.id}`
     })
   }
   saveCartItems(current)

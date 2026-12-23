@@ -48,7 +48,7 @@ export default function Contact() {
               </div>
               <div>
                 <small>Email us</small>
-                <b><a href="mailto:tl.tooloud@yahoo.com">tl.tooloud@yahoo.com</a></b>
+                <b><a href="mailto:hello@pandacollections.com">hello@pandacollections.com</a></b>
               </div>
             </div>
             <div>
@@ -70,7 +70,7 @@ export default function Contact() {
               </div>
               <div>
                 <small>Instagram</small>
-                <b><a href="https://instagram.com/tooloud_tl" target="_blank" rel="noopener noreferrer">@tooloud_tl</a></b>
+                <b><a href="https://instagram.com/pandacollections" target="_blank" rel="noopener noreferrer">@pandacollections</a></b>
               </div>
             </div>
             <div>
@@ -81,7 +81,7 @@ export default function Contact() {
               </div>
               <div>
                 <small>TikTok</small>
-                <b><a href="https://tiktok.com/@toooloud1" target="_blank" rel="noopener noreferrer">@toooloud1</a></b>
+                <b><a href="https://tiktok.com/@pandacollections" target="_blank" rel="noopener noreferrer">@pandacollections</a></b>
               </div>
             </div>
           </div>

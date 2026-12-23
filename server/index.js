@@ -275,7 +275,7 @@ app.get('/api/orders', async (req, res) => {
 app.post('/api/orders', async (req, res) => {
   try {
     const {
-      id = `TL-${Math.floor(10000 + Math.random() * 90000)}`,
+      id = `PC-${Math.floor(10000 + Math.random() * 90000)}`,
       date = new Date().toLocaleString('en-US', {
         month: 'short',
         day: 'numeric',
@@ -424,7 +424,7 @@ app.post('/api/seed-products', async (req, res) => {
 
 if (!process.env.VERCEL) {
   app.listen(PORT, () => {
-    console.log(`🚀 Romeo MySQL API Server running on http://localhost:${PORT}`)
+    console.log(`🚀 Panda Collections MySQL API Server running on http://localhost:${PORT}`)
   })
 }
 

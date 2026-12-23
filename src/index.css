@@ -118,7 +118,7 @@ header .wrap.header-wrap {
 }
 
 .logo-img {
-  height: 54px;
+  height: 62px;
   width: auto;
   max-width: 220px;
   object-fit: contain;
@@ -238,9 +238,10 @@ nav.desktop-nav>a:not(.nav-cart).active::after {
 .hero-slider {
   position: relative;
   width: 100%;
-  max-width: 1400px;
+  max-width: 1200px;
   margin: 0 auto;
-  height: clamp(260px, 42vw, 560px);
+  aspect-ratio: 16 / 9;
+  max-height: 675px;
   overflow: hidden;
   display: flex;
   align-items: center;
@@ -362,7 +363,8 @@ nav.desktop-nav>a:not(.nav-cart).active::after {
     padding-top: 60px;
   }
   .hero-slider {
-    height: clamp(200px, 50vw, 360px);
+    aspect-ratio: 16 / 9;
+    height: auto;
   }
   .hero-slider-arrow {
     width: 32px;
@@ -472,20 +474,35 @@ nav.desktop-nav>a:not(.nav-cart).active::after {
   border-color: var(--highlight)
 }
 
-/* Category Cards Grid */
+/* Category Cards Carousel (Round & Slide) */
+.cat-slider-wrap {
+  position: relative;
+  margin: 16px auto 40px;
+}
+
 .cat-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  display: flex;
   gap: 20px;
-  max-width: 720px;
-  margin: 20px auto 40px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  padding: 10px 6px 14px;
+  margin: 0;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.cat-grid::-webkit-scrollbar {
+  display: none;
 }
 
 .cat-card {
-  background: #ffffff;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-md);
-  padding: 20px 12px;
+  flex: 0 0 calc((100% - 80px) / 5);
+  min-width: 148px;
+  scroll-snap-align: start;
+  background: transparent;
+  border: none;
+  padding: 4px 6px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -493,27 +510,37 @@ nav.desktop-nav>a:not(.nav-cart).active::after {
   text-decoration: none;
   color: var(--ink);
   transition: var(--transition);
-  box-shadow: var(--shadow-sm)
 }
 
 .cat-card:hover {
-  border-color: var(--highlight);
   transform: translateY(-4px);
-  box-shadow: var(--shadow-md)
 }
 
 .cat-card-icon {
-  width: 64px;
-  height: 64px;
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 1.5px solid var(--line);
+  box-shadow: var(--shadow-sm);
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 10px;
-  transition: var(--transition)
+  margin-bottom: 12px;
+  padding: 18px;
+  transition: var(--transition);
 }
 
 .cat-card:hover .cat-card-icon {
-  transform: scale(1.08)
+  border-color: var(--highlight);
+  background: var(--highlight-light);
+  box-shadow: var(--shadow-md);
+  transform: scale(1.06);
+}
+
+.cat-card-icon svg {
+  width: 64px;
+  height: 64px;
 }
 
 .cat-card h4 {
@@ -521,11 +548,45 @@ nav.desktop-nav>a:not(.nav-cart).active::after {
   font-weight: 600;
   margin: 0;
   color: var(--ink);
-  transition: var(--transition)
+  line-height: 1.35;
+  transition: var(--transition);
 }
 
 .cat-card:hover h4 {
-  color: var(--highlight)
+  color: var(--highlight);
+}
+
+.cat-slider-arrow {
+  position: absolute;
+  top: 46px;
+  z-index: 5;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: var(--shadow-md);
+  transition: var(--transition);
+}
+
+.cat-slider-arrow:hover {
+  background: var(--highlight);
+  border-color: var(--highlight);
+  color: #ffffff;
+  transform: scale(1.06);
+}
+
+.cat-slider-arrow.prev {
+  left: -14px;
+}
+
+.cat-slider-arrow.next {
+  right: -14px;
 }
 
 /* Banners */
@@ -1176,9 +1237,9 @@ footer a:hover {
 }
 
 .footer-logo-img {
-  height: 64px;
+  height: 82px;
   width: auto;
-  max-width: 120px;
+  max-width: 140px;
   object-fit: contain;
   display: block;
   transition: transform 0.25s ease, opacity 0.2s ease;
@@ -1517,7 +1578,7 @@ footer p {
   }
 
   .logo-img {
-    height: 44px;
+    height: 50px;
     max-width: 180px;
   }
 
@@ -1699,8 +1760,43 @@ footer p {
   }
 
   .cat-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 12px
+    gap: 12px;
+    padding: 8px 4px 12px;
+  }
+
+  .cat-card {
+    flex: 0 0 108px;
+    min-width: 108px;
+  }
+
+  .cat-card-icon {
+    width: 84px;
+    height: 84px;
+    padding: 14px;
+    margin-bottom: 8px;
+  }
+
+  .cat-card-icon svg {
+    width: 48px;
+    height: 48px;
+  }
+
+  .cat-card h4 {
+    font-size: 12px;
+  }
+
+  .cat-slider-arrow {
+    width: 32px;
+    height: 32px;
+    top: 34px;
+  }
+
+  .cat-slider-arrow.prev {
+    left: -6px;
+  }
+
+  .cat-slider-arrow.next {
+    right: -6px;
   }
 
   .banners {
@@ -1767,8 +1863,8 @@ footer p {
   }
 
   .footer-col.footer-brand .footer-logo-img {
-    height: 70px;
-    max-width: 130px;
+    height: 80px;
+    max-width: 140px;
     margin: 0 auto;
   }
 

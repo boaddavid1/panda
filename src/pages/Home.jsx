@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { getStoredProducts, categories, fetchProductsFromDB } from '../data/products'
 import HeroSlider from '../components/HeroSlider'
@@ -6,6 +6,38 @@ import HeroSlider from '../components/HeroSlider'
 export default function Home() {
   const [countdown, setCountdown] = useState({ days: 259, hours: 14, minutes: 44, seconds: 52 })
   const [productList, setProductList] = useState(getStoredProducts())
+  const [isCatPaused, setIsCatPaused] = useState(false)
+  const catTrackRef = useRef(null)
+
+  const scrollCategories = (direction) => {
+    const track = catTrackRef.current
+    if (!track) return
+    const maxScroll = track.scrollWidth - track.clientWidth
+    if (maxScroll <= 0) return
+
+    const step = Math.max(220, Math.round(track.clientWidth * 0.6))
+    if (direction > 0) {
+      if (track.scrollLeft >= maxScroll - 8) {
+        track.scrollTo({ left: 0, behavior: 'smooth' })
+      } else {
+        track.scrollBy({ left: step, behavior: 'smooth' })
+      }
+    } else {
+      if (track.scrollLeft <= 8) {
+        track.scrollTo({ left: maxScroll, behavior: 'smooth' })
+      } else {
+        track.scrollBy({ left: -step, behavior: 'smooth' })
+      }
+    }
+  }
+
+  useEffect(() => {
+    if (isCatPaused) return
+    const timer = setInterval(() => {
+      scrollCategories(1)
+    }, 4000)
+    return () => clearInterval(timer)
+  }, [isCatPaused])
 
   useEffect(() => {
     fetchProductsFromDB().then(data => {
@@ -79,13 +111,43 @@ export default function Home() {
             <Link className="all" to="/shop">ALL APPAREL ›</Link>
           </div>
 
-          <div className="cat-grid">
-            {categories.map(cat => (
-              <Link key={cat.id} to={`/shop?category=${cat.id}`} className="cat-card">
-                <div className="cat-card-icon" dangerouslySetInnerHTML={{ __html: cat.svg }} />
-                <h4>{cat.name}</h4>
-              </Link>
-            ))}
+          <div
+            className="cat-slider-wrap"
+            onMouseEnter={() => setIsCatPaused(true)}
+            onMouseLeave={() => setIsCatPaused(false)}
+            onTouchStart={() => setIsCatPaused(true)}
+            onTouchEnd={() => setIsCatPaused(false)}
+          >
+            <button
+              type="button"
+              className="cat-slider-arrow prev"
+              onClick={() => scrollCategories(-1)}
+              aria-label="Previous categories"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                <polyline points="15 18 9 12 15 6" />
+              </svg>
+            </button>
+
+            <div className="cat-grid" ref={catTrackRef}>
+              {categories.map(cat => (
+                <Link key={cat.id} to={`/shop?category=${cat.id}`} className="cat-card">
+                  <div className="cat-card-icon" dangerouslySetInnerHTML={{ __html: cat.svg }} />
+                  <h4>{cat.name}</h4>
+                </Link>
+              ))}
+            </div>
+
+            <button
+              type="button"
+              className="cat-slider-arrow next"
+              onClick={() => scrollCategories(1)}
+              aria-label="Next categories"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                <polyline points="9 18 15 12 9 6" />
+              </svg>
+            </button>
           </div>
         </div>
 

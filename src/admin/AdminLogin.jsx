@@ -9,11 +9,11 @@ export default function AdminLogin() {
   const handleSubmit = (e) => {
     e.preventDefault()
     // Simple authentication - in production, use proper auth
-    if (email === 'tl.tooloud@yahoo.com' && password === 'admin123') {
+    if (email === 'admin@pandacollections.com' && password === 'admin123') {
       localStorage.setItem('isAdmin', 'true')
       navigate('/admin')
     } else {
-      alert('Invalid credentials. Use tl.tooloud@yahoo.com / admin123')
+      alert('Invalid credentials. Use admin@pandacollections.com / admin123')
     }
   }
 
@@ -64,7 +64,7 @@ export default function AdminLogin() {
                 color: 'var(--ink)',
                 fontSize: '14px'
               }}
-              placeholder="tl.tooloud@yahoo.com"
+              placeholder="admin@pandacollections.com"
             />
           </div>
           <div>
@@ -100,7 +100,7 @@ export default function AdminLogin() {
           textAlign: 'center',
           marginTop: '24px'
         }}>
-          Demo: tl.tooloud@yahoo.com / admin123
+          Demo: admin@pandacollections.com / admin123
         </p>
       </div>
     </div>

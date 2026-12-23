@@ -8,23 +8,23 @@ const SLIDES = [
   {
     id: 1,
     image: slide1,
-    alt: 'Too Loud Collection - Streetwear with Attitude - Limited Edition Releases',
+    alt: 'Panda Collections - Curated Streetwear for the Bold - Sneakers, Apparel, Watches & Accessories',
     link: '/shop',
     tag: 'NEW DROP'
   },
   {
     id: 2,
     image: slide2,
-    alt: 'Too Loud Collective - Urban Streetwear Get The Look - Shop New Arrivals',
+    alt: 'Panda Collections - Elevate Your Everyday - The Ultimate Streetwear & Sneaker Curation',
     link: '/shop',
     tag: 'COLLECTION'
   },
   {
     id: 3,
     image: slide3,
-    alt: 'Too Loud Collective - Urban Streetwear - Shop Now',
+    alt: 'Panda Collections - The New Urban Essentials - Wholesale & Retail',
     link: '/shop',
-    tag: 'STREETWEAR'
+    tag: 'ESSENTIALS'
   }
 ]
 

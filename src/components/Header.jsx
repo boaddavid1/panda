@@ -27,8 +27,8 @@ export default function Header() {
       <header>
         <div className="wrap header-wrap">
           {/* Logo - Centered on mobile view */}
-          <Link to="/" className="logo" aria-label="TooLoud Home">
-            <img src={logo} alt="TooLoud" className="logo-img" />
+          <Link to="/" className="logo" aria-label="Panda Collections Home">
+            <img src={logo} alt="Panda Collections" className="logo-img" />
           </Link>
 
           {/* Desktop Navbar with Cart integrated */}

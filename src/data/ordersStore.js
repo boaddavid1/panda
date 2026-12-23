@@ -1,4 +1,4 @@
-const ORDERS_KEY = 'tooloud_orders_mysql_v2'
+const ORDERS_KEY = 'panda_orders_mysql_v1'
 
 // In-memory cache synced with MySQL
 let memoryOrders = []
@@ -38,6 +38,7 @@ if (typeof window !== 'undefined') {
     localStorage.removeItem('tooloud_orders_v2')
     localStorage.removeItem('tooloud_orders_v1')
     localStorage.removeItem('tooloud_orders_mysql_v1')
+    localStorage.removeItem('tooloud_orders_mysql_v2')
   } catch {}
 
   fetchOrdersFromDB().catch(() => {})
@@ -84,7 +85,7 @@ export function createOrder({
 }) {
   const currentOrders = getStoredOrders()
   const randomSuffix = Math.floor(10000 + Math.random() * 90000)
-  const orderId = `TL-${randomSuffix}`
+  const orderId = `PC-${randomSuffix}`
 
   const now = new Date()
   const dateFormatted = now.toLocaleDateString('en-US', {
@@ -100,7 +101,7 @@ export function createOrder({
   const preparedItems = (items || []).map(item => ({
     id: item.id,
     name: item.name,
-    sku: item.sku || `TL-${1000 + item.id}`,
+    sku: item.sku || `PC-${1000 + item.id}`,
     price: typeof item.price === 'number' ? item.price : parseFloat(String(item.price).replace(/[^0-9.]/g, '')) || 0,
     priceStr: item.priceStr || (typeof item.price === 'number' ? `GH₵${item.price.toFixed(2)}` : item.price),
     size: item.size || 'M',

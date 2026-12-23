@@ -239,7 +239,7 @@ export default function ProductDetail() {
 
           {/* Garment Meta & Specs */}
           <div className="meta">
-            <div><b>SKU:</b> TL-{1000 + product.id}</div>
+            <div><b>SKU:</b> PC-{1000 + product.id}</div>
             <div><b>Availability:</b> <span style={{ color: 'var(--accent-sage)', fontWeight: 600 }}>● In stock (Ready to ship)</span></div>
             <div><b>Care:</b> Machine wash cold inside out, hang dry recommended</div>
             <div><b>Shipping:</b> Free express delivery on orders over GH₵500</div>

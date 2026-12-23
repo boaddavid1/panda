@@ -1212,7 +1212,7 @@ export default function AdminProducts() {
                     {/* Name & SKU */}
                     <td style={{ padding: '14px 20px' }}>
                       <div style={{ fontWeight: 600, fontSize: '14px', color: 'var(--ink)' }}>{product.name}</div>
-                      <div style={{ fontSize: '11px', color: 'var(--mute)' }}>SKU: TL-{1000 + product.id}</div>
+                      <div style={{ fontSize: '11px', color: 'var(--mute)' }}>SKU: PC-{1000 + product.id}</div>
                     </td>
 
                     {/* Category */}
@@ -1490,7 +1490,7 @@ export default function AdminProducts() {
                       )}
                     </div>
                     <div style={{ fontSize: '11px', color: 'var(--mute)', marginTop: '2px' }}>
-                      SKU: TL-{1000 + product.id} • {categories.find(c => c.id === product.category)?.name || product.category || 'Apparel'}
+                      SKU: PC-{1000 + product.id} • {categories.find(c => c.id === product.category)?.name || product.category || 'Apparel'}
                     </div>
                     <div style={{ fontSize: '15px', fontWeight: 700, color: 'var(--highlight)', marginTop: '4px' }}>
                       {product.price}
@@ -1557,7 +1557,7 @@ export default function AdminProducts() {
                 {/* Bottom Row: SKU + Action Buttons */}
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingTop: '4px' }}>
                   <span style={{ fontSize: '11px', color: 'var(--mute)' }}>
-                    SKU: TL-{1000 + product.id}
+                    SKU: PC-{1000 + product.id}
                   </span>
                   <div style={{ display: 'flex', gap: '8px' }}>
                     <button
